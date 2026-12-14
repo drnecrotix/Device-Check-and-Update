@@ -1,0 +1,4 @@
+Unmodified smartctl.exe (x64) and drivedb.h are from the upstream Smartmontools 7.5 Windows release:
+https://github.com/smartmontools/smartmontools/releases/tag/RELEASE_7_5
+COPYING.txt and the corresponding official source archive are included in this folder.
+Upstream release signature fingerprint: 0C95 77FD 2C4C FCB4 B9A5 9964 0A30 812E FF3A EFF5.

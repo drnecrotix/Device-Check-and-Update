@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="bg">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Device Check &amp; Update</title><link rel="stylesheet" href="/main.css"><script defer src="/main.js"></script></head>
+<body><main id="main">
+<header>
+  <div class="brand"><div class="logo" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M16 26V6m-5 5 5-5 5 5M16 18h6l3-4M16 21h-6l-3-4"/><circle cx="16" cy="27" r="2"/><circle cx="7" cy="16" r="2"/><path d="M24 12h3v3h-3z"/></svg></div>
+  <div><p class="eyebrow">Device Check &amp; Update · <span id="app-version">0.13.0</span></p><h1>Провери устройствата си</h1></div></div>
+  <div class="header-tools">
+ <button class="quiet app-release-button" data-dialog="app-releases"><span aria-hidden="true">↻</span> Версия</button>
+ <button id="open-settings" class="quiet" aria-haspopup="dialog">Настройки</button>
+ <button id="quit" class="quiet">Изход от програмата</button>
+ </div>
+</header>
+<div id="demo" class="demo" hidden>Демо режим · това не са твоите устройства.</div>
+<div class="top-tabs" role="tablist" aria-label="Раздели">
+ <button id="tab-home" role="tab" aria-selected="true" aria-controls="home-tab"><span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m3 11 9-7 9 7M6 10v10h12V10m-8 10v-6h4v6"/></svg></span><span>Начало</span></button>
+ <button id="tab-usb" role="tab" aria-selected="false" tabindex="-1" aria-controls="usb-tab"><span class="icon " aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 20V4m-3 3 3-3 3 3m-3 7h5l2-3m-7 6H7l-2-3"/><circle cx="12" cy="21" r="1.5"/><circle cx="5" cy="13" r="1.5"/><path d="M18 8h3v3h-3z"/></svg></span><span>USB портове</span></button>
+ <button id="tab-flash" role="tab" aria-selected="false" aria-controls="flash-tab" tabindex="-1"><span class="icon " aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="9" width="14" height="12" rx="3"/><path d="M8 9V3h8v6m-5-3h2m-1 7v4"/></svg></span><span>Флашки</span></button>
+ <button id="tab-storage" role="tab" aria-selected="false" aria-controls="storage-tab" tabindex="-1"><span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3 14h18m-14 3h0m4 0h0m3-8h2m1-2v4"/></svg></span><span>Дискове</span></button>
+ <button id="tab-drivers" role="tab" aria-selected="false" aria-controls="drivers-tab" tabindex="-1"><span class="icon " aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 7v5h-5M4 17v-5h5m-4-3a8 8 0 0 1 13-3l2 3M4 15l2 3a8 8 0 0 0 13-3"/></svg></span><span>Драйвери</span></button>
+</div>
+<section id="home-tab" role="tabpanel" aria-labelledby="tab-home">
+ <div class="home-intro"><p class="eyebrow">БЪРЗИ ДЕЙСТВИЯ</p><h2>Какво искаш да провериш?</h2><p>Избери едно действие. Програмата ще ти покаже какво следва.</p></div>
+ <div class="quick-actions" aria-label="Бързи действия">
+  <button id="home-port" class="taskbtn"><span class="taskicon" aria-hidden="true"><svg viewBox="0 0 32 32"><rect x="4" y="9" width="24" height="14" rx="4"/><path d="M10 15h12m-5 3h0m-4 0h0"/></svg></span><span class="tasktext"><strong>Провери порт</strong><small>За един порт или всички.</small></span><span class="arr" aria-hidden="true">→</span></button>
+  <button id="home-flash" class="taskbtn secondary"><span class="taskicon" aria-hidden="true"><svg viewBox="0 0 32 32"><rect x="7" y="11" width="18" height="16" rx="5"/><path d="M12 11V5h8v6m-6-3h4m-2 8v6"/></svg></span><span class="tasktext"><strong>Провери флашка</strong><small>Тествай четенето, без да променяш файлове.</small></span><span class="arr" aria-hidden="true">→</span></button>
+  <button id="home-storage" class="taskbtn secondary"><span class="taskicon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3 14h18m-14 3h0m4 0h0m3-8h2m1-2v4"/></svg></span><span class="tasktext"><strong>Здраве на дисковете</strong><small>Износване и грешки при SSD, HDD и USB.</small></span><span class="arr" aria-hidden="true">→</span></button>
+  <button id="home-drivers" class="taskbtn secondary"><span class="taskicon" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M26 9v7h-7M6 23v-7h7m-6-4a10 10 0 0 1 16-4l3 4M6 20l3 4a10 10 0 0 0 16-4"/></svg></span><span class="tasktext"><strong>Провери драйвери</strong><small>Виж какво предлага Windows.</small></span><span class="arr" aria-hidden="true">→</span></button>
+ </div>
+ <ol class="home-steps" aria-label="Как работи"><li><span>1</span> Избери</li><li><span>2</span> Провери</li><li><span>3</span> Виж резултата</li></ol>
+ <section class="panel pc-overview" aria-labelledby="pc-title">
+  <div class="section-top"><div><p class="eyebrow pc-kicker"><span aria-hidden="true"></span> ХАРДУЕР И СИСТЕМА</p><h2 id="pc-title">Конфигурация на компютъра</h2><p class="pc-subtitle">Какво има в компютъра ти, на едно място.</p></div><button id="pc-refresh" class="quiet" type="button" aria-label="Обнови информацията за компютъра">↻ Обнови</button></div>
+  <div id="pc-tiles" class="pc-tiles" hidden>
+   <div class="pc-tile"><span class="icon pc-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/><rect x="9" y="9" width="6" height="6" rx="1"/><path d="M9 3v3m6-3v3m-6 12v3m6-3v3M3 9h3m-3 6h3m12-6h3m-3 6h3"/></svg></span><div><h3>Процесор</h3><div id="pc-cpu"></div></div></div>
+   <div class="pc-tile"><span class="icon pc-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="10" rx="2"/><path d="M7 16v3m5-3v3m5-3v3M7 10v2m5-2v2m5-2v2"/></svg></span><div><h3>Памет (RAM)</h3><strong id="pc-ram"></strong><small id="pc-ram-detail"></small></div></div>
+   <div class="pc-tile pc-graphics"><span class="icon pc-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="10" cy="12" r="3"/><path d="M17 10h1m-1 4h1"/></svg></span><div><h3>Видеокарта</h3><div id="pc-gpu"></div></div></div>
+   <div class="pc-tile pc-storage"><span class="icon pc-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3 14h18m-14 3h0m4 0h0"/></svg></span><div><h3>Дискове (SSD / HDD)</h3><div id="pc-disks"></div><button id="pc-open-storage" class="quiet pc-link" type="button">Здраве на дисковете <span aria-hidden="true">→</span></button></div></div>
+   <div class="pc-tile pc-volume"><span class="icon pc-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="14" rx="3"/><path d="M4 13h16M8 16h0m4 0h0"/></svg></span><div><h3>Място в Windows</h3><strong id="pc-space"></strong><progress id="pc-space-meter" max="1" aria-label="Заето място на системния дял" hidden></progress><small id="pc-space-detail"></small></div></div>
+   <div class="pc-tile pc-system"><span class="icon pc-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M4 12h16M12 4v16"/></svg></span><div><h3>Операционна система</h3><strong id="pc-os"></strong><small id="pc-build"></small><small id="pc-board"></small></div></div>
+  </div>
+  <p id="pc-status" class="hint" role="status">Зареждам информацията от Windows…</p>
+ </section>
+</section>
+<section id="usb-tab" role="tabpanel" aria-labelledby="tab-usb" hidden><p class="intro">Виж какво е включено и провери дали връзката работи.</p>
+<section class="start" aria-label="Избери проверка">
+ <button id="quick-port" class="taskbtn"><span class="taskicon" aria-hidden="true"><svg viewBox="0 0 32 32"><rect x="4" y="9" width="24" height="14" rx="4"/><path d="M10 15h12m-5 3h0m-4 0h0"/></svg></span><span class="tasktext"><strong>Провери порт</strong><small>Разпознава ли включеното устройство?</small></span><span class="arr" aria-hidden="true">→</span></button>
+</section>
+<p id="note" role="status" aria-live="polite" class="note">Зареждам USB портовете…</p>
+<section class="ports panel" id="ports" aria-labelledby="ports-title">
+ <div class="section-top"><div><p class="eyebrow">НА ТОЗИ КОМПЮТЪР</p><h2 id="ports-title" tabindex="-1">USB портове</h2></div><button id="reload" class="quiet"><span aria-hidden="true">↻</span> Обнови</button></div>
+ <div class="stats" aria-label="Обобщение"><span class="stat good"><b id="good">—</b> свързани</span><span class="stat bad"><b id="bad">—</b> с проблем</span><span class="stat idle"><b id="empty">—</b> свободни</span></div>
+ <div class="list-controls"><p>Показани са само буксите, които Windows потвърждава като достъпни. Избери една за съвет или тест.</p><label for="filter"><span class="sr">Филтър</span><select id="filter"><option value="all">Всички портове</option><option value="good">Разпознати</option><option value="bad">С проблем</option><option value="idle">Свободни</option><option value="warn">В изчакване</option></select></label></div>
+ <div class="port-list" aria-label="Списък с портове">
+ <div class="port-list-head" aria-hidden="true"><span>Порт</span><span>Свързано устройство</span><span>Произход</span><span>Статус</span></div>
+ <div id="rows" class="port-rows scroll-list" role="region" aria-label="USB портове" tabindex="0"></div>
+ </div>
+ <p id="warnings" role="status" class="warn-text"></p>
+ <div id="port-selection" class="selection" hidden>
+  <div><strong id="selection-title">Избран порт</strong><p id="details" aria-live="polite">Избери порт.</p></div>
+  <div class="actions"><button id="baseline" disabled>Начало на тест</button><button id="test" disabled>Провери включването</button><button id="driver-open" class="quiet" hidden>Драйвер</button></div>
+ </div>
+</section>
+</section>
+<section id="flash-tab" role="tabpanel" aria-labelledby="tab-flash" hidden>
+ <section class="panel flow-panel flash-flow" aria-labelledby="flash-title">
+  <div class="flow-title"><span class="icon flow-symbol flash-symbol" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="9" width="14" height="12" rx="3"/><path d="M8 9V3h8v6m-5-3h2m-1 7v4"/></svg></span><div><p class="eyebrow">USB ФЛАШКИ</p><h2 id="flash-title" tabindex="-1">Провери флашка</h2><p>Ще пробваме дали файловете се четат. Няма да променяме нищо.</p></div></div>
+  <div class="flash-steps">
+   <div class="flash-step">
+    <label for="drives"><span aria-hidden="true" class="step-number">1</span> Избери флашка</label>
+    <select id="drives"><option value="">Търся флашки…</option></select>
+    <p id="flash-hint" class="hint" role="status">Включи флашка, ако още не е включена.</p>
+   </div>
+   <div class="flash-step">
+    <strong><span aria-hidden="true" class="step-number">2</span> Започни проверката</strong>
+    <button id="flash" class="big-action" disabled><span class="icon " aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m9 5 11 7-11 7V5z"/></svg></span><span>Тест за четене</span></button>
+    <p class="hint">Избери бърз или подробен тест в следващия прозорец.</p>
+   </div>
+  </div>
+  <section id="flash-result" class="flash-result" aria-labelledby="flash-result-title" hidden>
+   <div><h3 id="flash-result-title">Последна проверка</h3><p id="flash-result-note"></p></div>
+   <button id="flash-chart" class="quiet" hidden>Виж скоростта</button>
+  </section>
+ </section>
+</section>
+<section id="storage-tab" role="tabpanel" aria-labelledby="tab-storage" hidden>
+ <section class="panel flow-panel storage-panel" aria-labelledby="storage-title">
+  <div class="driver-hero">
+   <div class="flow-title"><span class="icon flow-symbol storage-symbol" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3 14h18m-14 3h0m4 0h0m3-8h2m1-2v4"/></svg></span><div><p class="eyebrow">SSD / HDD / USB</p><h2 id="storage-title" tabindex="-1">Здраве на дисковете</h2><p>Чете показателите на носителя през Windows и SMART. Не записва и не поправя файлове.</p></div></div>
+   <button id="storage-refresh" class="big-action" type="button">Провери дисковете</button>
+  </div>
+  <p id="storage-status" class="result-note" role="status">Натисни „Провери дисковете“, за да заредиш данните.</p>
+  <div id="storage-results" class="storage-results"></div>
+  <p class="storage-help">Някои флашки и USB адаптери не предоставят данни за износване. „Няма оценка“ не означава, че носителят е изправен или повреден. <button id="storage-flash" type="button" class="quiet">Отвори теста за четене на флашка</button></p>
+ </section>
+</section>
+<section id="drivers-tab" class="driver-page" role="tabpanel" aria-labelledby="tab-drivers" hidden>
+ <section class="panel flow-panel">
+  <div class="driver-hero">
+   <div class="flow-title"><span class="icon flow-symbol update-symbol" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 7v5h-5M4 17v-5h5m-4-3a8 8 0 0 1 13-3l2 3M4 15l2 3a8 8 0 0 0 13-3"/></svg></span><div><p class="eyebrow">WINDOWS UPDATE</p><h2>Провери за нови драйвери</h2><p>Проверката само показва наличните обновявания. Не инсталира нищо.</p></div></div>
+   <button id="catalog-scan" class="big-action"><span class="icon " aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="5.5"/><path d="m15 15 5 5"/></svg></span><span>Провери всички драйвери</span></button>
+  </div>
+  <div id="catalog-notice" tabindex="-1" class="note result-note" role="status" aria-live="polite" hidden></div>
+  <progress id="catalog-progress" aria-label="Изчакване на Windows Update" hidden></progress>
+  <p id="catalog-warn" class="warn-text"></p>
+  <section class="driver-results" id="catalog-results" aria-labelledby="catalog-results-title" hidden>
+   <div class="section-top driver-head">
+    <h3 id="catalog-results-title">Налични обновявания <span id="catalog-count" class="badge idle">0</span></h3>
+    <div class="actions">
+     <label class="sr" for="catalog-filter">Филтър на обновяванията</label>
+     <select id="catalog-filter"><option value="all">Всички</option><option value="eligible">Готови за обновяване</option><option value="blocked">Само ръчно / изключени</option></select>
+     <button id="catalog-all" class="quiet" disabled><span class="icon " aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></svg></span><span>Обнови всички допустими</span></button>
+    </div>
+   </div>
+   <div id="catalog-available" class="catalog-list scroll-list" role="region" aria-label="Налични обновявания" tabindex="0"></div>
+  </section>
+ </section>
+ <details id="installed-fold" class="panel drivers-installed">
+  <summary>Инсталирани драйвери <span id="installed-count" class="badge idle">0</span></summary>
+  <div class="section-top driver-head">
+   <label><span class="sr">Търси инсталиран драйвер</span><input id="installed-search" type="search" placeholder="Търси устройство или версия"></label>
+   <button id="catalog-inventory" class="quiet">Прочети инсталираните</button>
+  </div>
+  <div id="catalog-installed" class="catalog-list scroll-list" role="region" aria-label="Инсталирани драйвери" tabindex="0"><p>Натисни „Прочети инсталираните“, за да видиш текущите версии.</p></div>
+ </details>
+</section>
+<dialog id="catalog-review" aria-labelledby="catalog-review-title">
+ <h2 id="catalog-review-title">Преглед преди обновяване</h2>
+ <p id="catalog-review-note"></p><ul id="catalog-review-list"></ul>
+ <p>Windows може временно да прекъсне мрежата, звука или картината. Възможно е да поиска администраторско потвърждение. Програмата няма да рестартира компютъра.</p>
+ <div class="actions"><button id="catalog-confirm">Потвърди обновяването</button><button id="catalog-cancel" class="quiet" autofocus>Отказ</button></div>
+</dialog>
+<dialog id="app-releases" class="settings-dialog" aria-labelledby="app-releases-title">
+ <p class="eyebrow">ОТ NECROTIXLAB</p><h2 id="app-releases-title">Обновяване на програмата</h2>
+ <p class="release-intro">Стабилни версии от GitHub Releases. Драйверите се обновяват отделно.</p>
+ <p id="release-status" class="release-status" role="status">Избери „Провери за нова версия“.</p>
+ <div class="actions"><button id="release-check">Провери за нова версия</button><button id="release-download" hidden>Свали ZIP</button></div>
+ <p id="release-install" class="hint" hidden>Затвори старата версия и разархивирай целия ZIP в нова папка. Отвори новия .exe. Настройките ти се запазват.</p>
+ <div class="actions release-footer"><a id="release-link" href="https://github.com/drnecrotix/Device-Check-and-Update/releases" target="_blank" rel="noopener noreferrer">GitHub Releases ↗</a><button class="quiet" data-dialog-close>Затвори</button></div>
+</dialog>
+<dialog id="settings-menu" class="settings-dialog" aria-labelledby="settings-menu-title">
+ <h2 id="settings-menu-title">Настройки</h2>
+ <p>Избери какво искаш да промениш или прегледаш.</p>
+ <div class="settings-nav">
+  <button class="quiet" data-dialog="app-releases"><strong>Версия на програмата</strong><small>Проверка за обновяване от GitHub</small></button>
+  <button class="quiet" data-dialog="appearance"><strong>Изглед</strong><small>Системна, светла или тъмна тема</small></button>
+  <button class="quiet" data-dialog="ports-settings"><strong>Портове</strong><small>Имена и автоматично обновяване</small></button>
+  <button class="quiet" data-dialog="windows-settings"><strong>Windows и драйвери</strong><small>Device Manager, Windows Update и захранване</small></button>
+  <button class="quiet" data-dialog="measurements"><strong>Измервания</strong><small>Скорост на четене и въведен волтаж</small></button>
+  <button class="quiet" data-dialog="export-settings"><strong>Диагностичен лог</strong><small>Свали резултатите от сесията</small></button>
+ </div>
+ <div class="actions"><button class="quiet" data-dialog-close>Затвори</button></div>
+</dialog>
+<dialog id="appearance" class="settings-dialog" aria-labelledby="appearance-title">
+ <h2 id="appearance-title">Изглед</h2><p>Темата се запазва за следващото стартиране.</p>
+ <div class="field"><label for="theme">Тема</label><select id="theme"><option value="auto">Системна</option><option value="light">Светла</option><option value="dark">Тъмна</option></select></div>
+ <p class="settings-result" role="status"></p><div class="actions"><button class="quiet" data-dialog="settings-menu">Назад</button></div>
+</dialog>
+<dialog id="ports-settings" class="settings-dialog" aria-labelledby="ports-settings-title">
+ <h2 id="ports-settings-title">Настройки за портовете</h2><p id="tech">Избери порт за технически данни.</p>
+ <div class="field"><label for="alias-name">Име на избрания порт</label><div class="actions"><input id="alias-name" maxlength="44" placeholder="Напр. Преден ляв" autocomplete="off"><button id="alias" class="quiet" disabled>Запази име</button></div></div>
+ <div class="field"><label for="interval">Автоматично обновяване</label><div class="actions"><select id="interval"><option value="0">Изключено</option><option value="5">На 5 секунди</option><option value="15">На 15 секунди</option><option value="30">На 30 секунди</option></select><button id="preferences" class="quiet">Запази</button></div></div>
+ <p class="settings-result" role="status"></p><div class="actions"><button class="quiet" data-dialog="settings-menu">Назад</button></div>
+</dialog>
+<dialog id="windows-settings" class="settings-dialog" aria-labelledby="windows-settings-title">
+ <h2 id="windows-settings-title">Windows и драйвери</h2>
+ <p>Тези бутони отварят системните настройки. Няма автоматично инсталиране на драйвери.</p>
+ <div class="settings-nav"><button id="drivers" class="quiet">Провери драйвери в Windows Update</button><button id="devices" class="quiet">Диспечер на устройствата</button><button id="power" class="quiet">Захранване в Windows</button><button id="rescan" class="quiet">Открий устройствата отново</button></div>
+ <p class="settings-result" role="status"></p><div class="actions"><button class="quiet" data-dialog="settings-menu">Назад</button></div>
+</dialog>
+<dialog id="measurements" class="settings-dialog" aria-labelledby="measurements-title">
+ <h2 id="measurements-title">Измервания</h2>
+ <div class="measure-pair">
+  <section class="inner"><h3 id="speed-title">Скорост на четене</h3><p>Проби от теста на флашката. Кешът на Windows може да повлияе на скоростта.</p><div id="speedChart" class="chart"></div></section>
+  <section class="inner"><h3>Волтаж на избрания порт</h3><p>Само показания, които въвеждаш от външен USB тестер.</p><div id="voltageChart" class="chart"></div><div class="actions"><label><input id="voltage-input" inputmode="decimal" placeholder="Напр. 5,02" aria-label="Измерена стойност във волтове"> V</label><button id="voltage" class="quiet" disabled>Добави измерване</button></div></section>
+ </div>
+ <p class="settings-result" role="status"></p><div class="actions"><button class="quiet" data-dialog="settings-menu">Към настройките</button><button class="quiet" data-dialog-close>Затвори</button></div>
+</dialog>
+<dialog id="export-settings" class="settings-dialog" aria-labelledby="export-settings-title">
+ <h2 id="export-settings-title">Диагностичен лог</h2>
+ <p>Тестовете се записват локално с дата и час. Не се записват имена или съдържание на файловете от флашката.</p>
+ <p class="settings-result" role="status"></p><div class="actions"><button id="log">Свали резултатите</button><button class="quiet" data-dialog="settings-menu">Назад</button></div>
+</dialog>
+<dialog id="scope-dialog" aria-labelledby="scope-title">
+ <h2 id="scope-title">Какво да тестваме?</h2>
+ <p>Провери един порт или направи общ преглед на USB връзките.</p>
+ <div class="settings-nav"><button id="scope-selected" class="quiet"><strong>Избрано устройство / порт</strong><small>Проверка за конкретната връзка</small></button>
+ <button id="scope-all" class="quiet"><strong>Всички портове</strong><small>Общ преглед от Windows</small></button></div>
+ <div class="actions"><button class="quiet" data-dialog-close>Затвори</button></div>
+</dialog>
+<dialog id="test-dialog" aria-labelledby="modal-title" aria-describedby="modal-desc">
+ <h2 id="modal-title">Тест</h2><p id="modal-desc"></p>
+ <label id="profile-wrap" for="profile">Обхват <select id="profile"><option value="quick">Бърз · до 2 MiB</option><option value="deep">Подробен · до 64 MiB</option></select></label>
+ <div id="progress-wrap" hidden><progress id="progress" max="100" aria-label="Напредък на теста"></progress><p id="progress-text" role="status" aria-live="polite">Проверявам…</p></div>
+ <div class="actions"><button id="modal-start">Започни</button><button id="modal-close" class="quiet">Затвори</button><button id="modal-chart" class="quiet" hidden>Виж диаграмата</button></div>
+</dialog>
+<dialog id="driver-dialog" aria-labelledby="driver-title">
+ <h2 id="driver-title">Драйвер на устройството</h2>
+ <p id="driver-device"></p>
+ <p id="driver-status" role="status" aria-live="polite"></p>
+ <dl class="driver-info" id="driver-current" hidden>
+  <div><dt>Инсталирана версия</dt><dd id="driver-version">—</dd></div>
+  <div><dt>Доставчик</dt><dd id="driver-provider">—</dd></div>
+  <div><dt>Дата на пакета</dt><dd id="driver-date">—</dd></div>
+ </dl>
+ <div id="driver-packages" hidden><h3>Съвместими пакети на компютъра</h3><div id="driver-list" class="driver-list"></div><p>Това не е онлайн каталогът на Windows Update.</p></div>
+ <progress id="driver-progress" max="100" aria-label="Изчакване на Windows" hidden></progress>
+ <p id="driver-message"></p>
+ <div class="actions"><button id="driver-update" disabled>Обнови чрез Windows</button><button id="driver-online" class="quiet">Windows Update</button><button id="driver-close" class="quiet">Затвори</button></div>
+</dialog>
+<footer class="copyright">© 2026 NecrotixLab.com</footer>
+</main>
+<section id="closed" class="closed" hidden><h1 id="closed-title" tabindex="-1">Програмата е спряна</h1><p>Можеш да затвориш този раздел.</p><footer class="copyright">© 2026 NecrotixLab.com</footer></section>
+</body></html>
